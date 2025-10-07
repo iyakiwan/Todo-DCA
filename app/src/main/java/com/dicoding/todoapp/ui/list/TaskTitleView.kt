@@ -6,9 +6,10 @@ import android.util.AttributeSet
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.content.ContextCompat
 import com.dicoding.todoapp.R
+import com.dicoding.todoapp.utils.ZERO
 
 class TaskTitleView : AppCompatTextView {
-    private var mState = 0
+    private var mState = ZERO
 
     constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(
         context,
@@ -28,11 +29,11 @@ class TaskTitleView : AppCompatTextView {
                     setTextColor(ContextCompat.getColor(context, R.color.black))
                 }
                 NORMAL -> {
-                    paintFlags = 0
+                    paintFlags = ZERO
                     setTextColor(ContextCompat.getColor(context, R.color.black))
                 }
                 OVERDUE -> {
-                    paintFlags = 0
+                    paintFlags = ZERO
                     setTextColor(ContextCompat.getColor(context, android.R.color.holo_red_dark))
                 }
                 else -> return

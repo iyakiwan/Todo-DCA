@@ -2,7 +2,11 @@ package com.dicoding.todoapp.data
 
 import android.content.Context
 import androidx.lifecycle.LiveData
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.liveData
+import com.dicoding.todoapp.utils.FilterUtils
 import com.dicoding.todoapp.utils.TasksFilterType
 
 class TaskRepository(private val tasksDao: TaskDao) {
@@ -28,9 +32,13 @@ class TaskRepository(private val tasksDao: TaskDao) {
 
     //TODO 4 : Use FilterUtils.getFilteredQuery to create filterable query
     //TODO 5 : Build PagingData with configuration
-    fun getTasks(filter: TasksFilterType): LiveData<PagingData<Task>> {
-        throw NotImplementedError("Not yet implemented")
-    }
+    fun getTasks(filter: TasksFilterType): LiveData<PagingData<Task>> = Pager(
+        config = PagingConfig(
+            pageSize = PAGE_SIZE,
+            enablePlaceholders = PLACEHOLDERS,
+        ),
+        pagingSourceFactory = { tasksDao.getTasks(FilterUtils.getFilteredQuery(filter)) }
+    ).liveData
 
     fun getTaskById(taskId: Int): LiveData<Task> {
         return tasksDao.getTaskById(taskId)
@@ -40,7 +48,7 @@ class TaskRepository(private val tasksDao: TaskDao) {
         return tasksDao.getNearestActiveTask()
     }
 
-    suspend fun insertTask(newTask: Task): Long{
+    suspend fun insertTask(newTask: Task): Long {
         return tasksDao.insertTask(newTask)
     }
 
