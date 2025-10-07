@@ -5,7 +5,7 @@ import com.dicoding.todoapp.data.Task
 import com.dicoding.todoapp.data.TaskRepository
 import kotlinx.coroutines.launch
 
-class DetailTaskViewModel(private val taskRepository: TaskRepository): ViewModel() {
+class DetailTaskViewModel(private val taskRepository: TaskRepository) : ViewModel() {
 
     private val _taskId = MutableLiveData<Int>()
 
@@ -21,9 +21,7 @@ class DetailTaskViewModel(private val taskRepository: TaskRepository): ViewModel
         _taskId.value = taskId
     }
 
-    fun deleteTask() {
-        viewModelScope.launch {
-            _task.value?.let { taskRepository.deleteTask(it) }
-        }
+    fun deleteTask() = viewModelScope.launch {
+        _task.value?.let { taskRepository.deleteTask(it) }
     }
 }

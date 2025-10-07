@@ -11,6 +11,7 @@ import com.dicoding.todoapp.data.Task
 import com.dicoding.todoapp.ui.ViewModelFactory
 import com.dicoding.todoapp.utils.DateConverter
 import com.dicoding.todoapp.utils.TASK_ID
+import com.dicoding.todoapp.utils.ZERO
 
 class DetailTaskActivity : AppCompatActivity() {
 
@@ -21,7 +22,7 @@ class DetailTaskActivity : AppCompatActivity() {
         //TODO 11 : Show detail task and implement delete action
         val detailTaskViewModel: DetailTaskViewModel
 
-        val taskId = intent.getIntExtra(TASK_ID, 0)
+        val taskId = intent.getIntExtra(TASK_ID, ZERO)
 
         val factory = ViewModelFactory.getInstance(this)
         detailTaskViewModel = ViewModelProvider(this, factory)[DetailTaskViewModel::class.java]

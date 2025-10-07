@@ -32,6 +32,7 @@ class TaskAdapter(
         val task = getItem(position) as Task
         //TODO 9 : Bind data to ViewHolder (You can run app to check)
         holder.bind(task)
+
         when {
             //TODO 10 : Display title based on status using TitleTextView
             task.isCompleted -> {
@@ -80,13 +81,11 @@ class TaskAdapter(
     companion object {
 
         private val DIFF_CALLBACK = object : DiffUtil.ItemCallback<Task>() {
-            override fun areItemsTheSame(oldItem: Task, newItem: Task): Boolean {
-                return oldItem.id == newItem.id
-            }
+            override fun areItemsTheSame(oldItem: Task, newItem: Task): Boolean =
+                oldItem.id == newItem.id
 
-            override fun areContentsTheSame(oldItem: Task, newItem: Task): Boolean {
-                return oldItem == newItem
-            }
+            override fun areContentsTheSame(oldItem: Task, newItem: Task): Boolean =
+                oldItem == newItem
         }
 
     }
