@@ -68,6 +68,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.intents)
     androidTestImplementation(libs.androidx.espresso.contrib)
     androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.rules)
 
     androidTestUtil(libs.androidx.test.orchestrator)
     androidTestImplementation(libs.kaspresso)

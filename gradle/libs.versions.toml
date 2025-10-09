@@ -11,7 +11,8 @@ activity = "1.9.1"
 constraintlayout = "2.1.4"
 
 ksp = "1.9.10-1.0.13"
-runner = "1.2.0"
+rules = "1.5.0"
+runner = "1.7.0"
 lifecycleVersion = "2.6.2"
 room = "2.6.0"
 workKtx = "2.8.1"
@@ -44,6 +45,7 @@ androidx-paging3-ktx = { group = "androidx.paging", name = "paging-runtime-ktx",
 
 androidx-espresso-intents = { group = "androidx.test.espresso", name = "espresso-intents", version.ref = "espressoCore" }
 androidx-espresso-contrib = { group = "androidx.test.espresso", name = "espresso-contrib", version.ref = "espressoCore" }
+androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "rules" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
 
 androidx-test-orchestrator = { group = "androidx.test", name = "orchestrator", version.ref = "testOrchestrator" }
